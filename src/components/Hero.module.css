@@ -1,0 +1,109 @@
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 0;
+  padding: 120px 60px 60px;
+  background: linear-gradient(135deg, var(--cream) 60%, var(--brown-100) 100%);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(196,135,90,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.text { z-index: 1; }
+
+.badge {
+  display: inline-block;
+  background: var(--brown-100); color: var(--brown-500);
+  padding: 6px 16px; border-radius: 50px;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.text h1 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1.1; color: var(--brown-700);
+  margin-bottom: 22px;
+  animation: fadeInUp 0.6s 0.1s ease both;
+}
+.text h1 em { color: var(--accent); font-style: italic; }
+
+.text p {
+  font-size: 1.05rem; color: var(--text-light);
+  max-width: 440px; line-height: 1.75; margin-bottom: 38px;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+
+.btns {
+  display: flex; gap: 14px;
+  animation: fadeInUp 0.6s 0.3s ease both;
+}
+.btnPrimary {
+  background: var(--brown-600); color: var(--cream);
+  border-radius: 50px; padding: 14px 32px; font-size: 0.95rem; font-weight: 500;
+  text-decoration: none; transition: all 0.25s; display: inline-block;
+}
+.btnPrimary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,84,48,0.25); }
+.btnOutline {
+  background: transparent; color: var(--brown-600);
+  border: 2px solid var(--brown-200); border-radius: 50px;
+  padding: 14px 32px; font-size: 0.95rem; font-weight: 500;
+  text-decoration: none; transition: all 0.25s; display: inline-block;
+}
+.btnOutline:hover { border-color: var(--accent); color: var(--accent); }
+
+.visual {
+  display: flex; justify-content: center; align-items: center;
+  animation: fadeInRight 0.8s 0.2s ease both;
+  position: relative;
+}
+.imgWrap {
+  width: 420px; height: 420px;
+  background: var(--brown-100);
+  border-radius: 50% 40% 50% 40%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12rem; position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: floatAnim 4s ease-in-out infinite;
+}
+.stats {
+  position: absolute; bottom: -20px; left: -20px;
+  background: var(--white); border-radius: var(--radius);
+  padding: 16px 22px; box-shadow: var(--shadow);
+  display: flex; gap: 24px;
+}
+.stat { text-align: center; }
+.statNum {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--brown-600);
+  display: block;
+}
+.statLabel { font-size: 0.72rem; color: var(--text-light); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+@media (max-width: 1024px) {
+  .hero { padding: 100px 30px 60px; gap: 40px; }
+  .imgWrap { width: 320px; height: 320px; font-size: 9rem; }
+}
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .btns { justify-content: center; }
+  .visual { display: none; }
+}

@@ -1,0 +1,150 @@
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --cream: #FAF6F0;
+  --cream-dark: #F2EBE0;
+  --brown-100: #E8D9C5;
+  --brown-200: #D4B896;
+  --brown-300: #B8956A;
+  --brown-400: #9C7248;
+  --brown-500: #7A5430;
+  --brown-600: #5C3D1E;
+  --brown-700: #3D2610;
+  --accent: #C4875A;
+  --accent-light: #E8A97A;
+  --text-dark: #3A2515;
+  --text-mid: #6B4C2A;
+  --text-light: #9B7B5A;
+  --white: #FFFEF9;
+  --shadow: 0 4px 30px rgba(92, 61, 30, 0.1);
+  --shadow-lg: 0 12px 50px rgba(92, 61, 30, 0.18);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--brown-300); border-radius: 10px; }
+
+/* ===================== TYPOGRAPHY ===================== */
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: var(--brown-600);
+  color: var(--cream);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 84, 48, 0.25);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brown-600);
+  border: 2px solid var(--brown-200);
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.9); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===================== LOADING SHIMMER ===================== */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--cream-dark) 25%,
+    var(--brown-100) 50%,
+    var(--cream-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ===================== SECTION HELPERS ===================== */
+.section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.section-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: block;
+}
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--brown-700);
+  line-height: 1.2;
+}
+.section-title em {
+  color: var(--accent);
+  font-style: italic;
+}

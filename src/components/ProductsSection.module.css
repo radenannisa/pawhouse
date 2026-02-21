@@ -1,0 +1,84 @@
+.section {
+  padding: 80px 60px;
+  background: var(--cream);
+}
+
+/* ── Category grid ─────────────────────── */
+.catGrid {
+  display: grid; grid-template-columns: repeat(8, 1fr);
+  gap: 14px; margin-bottom: 40px;
+}
+.catCard {
+  background: var(--white); border-radius: var(--radius);
+  padding: 20px 12px; text-align: center;
+  cursor: pointer; transition: all 0.3s;
+  border: 2px solid transparent;
+}
+.catCard:hover { border-color: var(--brown-200); transform: translateY(-3px); box-shadow: var(--shadow); }
+.catCard.active { border-color: var(--accent); background: var(--brown-100); }
+.catEmoji { font-size: 2rem; margin-bottom: 8px; display: block; }
+.catName { font-weight: 600; color: var(--brown-600); font-size: 0.82rem; }
+.catCount { font-size: 0.7rem; color: var(--text-light); margin-top: 4px; }
+
+/* ── Filter bar ────────────────────────── */
+.filterBar {
+  display: flex; gap: 10px; margin-bottom: 32px;
+  flex-wrap: wrap; align-items: center; justify-content: space-between;
+}
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  background: var(--cream-dark); color: var(--text-mid);
+  border: 1.5px solid var(--brown-100); border-radius: 50px;
+  padding: 7px 18px; font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.pill:hover, .pillActive {
+  background: var(--brown-600) !important;
+  color: var(--cream) !important;
+  border-color: var(--brown-600) !important;
+}
+.sortSelect {
+  background: var(--white); border: 1.5px solid var(--brown-100);
+  border-radius: var(--radius-sm); padding: 8px 14px;
+  font-family: inherit; font-size: 0.82rem; color: var(--text-mid);
+  cursor: pointer; outline: none;
+}
+
+/* ── Products grid ─────────────────────── */
+.grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.empty {
+  grid-column: 1 / -1; text-align: center;
+  padding: 60px; color: var(--text-light);
+}
+.emptyIcon { font-size: 3rem; margin-bottom: 12px; }
+
+/* ── State debug panel ─────────────────── */
+.statePanel {
+  background: var(--brown-700); color: var(--cream);
+  border-radius: var(--radius); padding: 24px 28px;
+  margin-top: 48px;
+}
+.statePanelTitle {
+  font-family: inherit; font-size: 0.78rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--brown-200); margin-bottom: 14px; font-weight: 600;
+}
+.stateCode {
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem; color: var(--cream-dark);
+  line-height: 1.8; white-space: pre-wrap;
+}
+
+/* ── Responsive ────────────────────────── */
+@media (max-width: 1280px) { .catGrid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1024px) {
+  .section { padding: 60px 30px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .catGrid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .catGrid { grid-template-columns: repeat(2, 1fr); }
+}
